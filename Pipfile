@@ -9,14 +9,14 @@ docker = "*"
 codecov = "*"
 testinfra = "*"
 ansible-lint = "*"
+molecule-plugins = {extras = ["docker"], version = "*"}
 
 [packages]
-ansible = "==12.2.0"
+ansible = ">=15.0.0,<16"
 ansible-core = "*"
 cryptography = "*"
 molecule = "*"
-molecule-docker = "*"
 requests = "*"
 
 [requires]
-python_version = "3.12"
+python_version = "3.14"

@@ -29,12 +29,12 @@
 
   pre_tasks:
     - name: Ensure rails app user is present.
-      user:
+      ansible.builtin.user:
         name: "{{ rails_app_user }}"
         state: present
     - name: Remove conflicting curl-minimal package
       become: true
-      dnf:
+      ansible.builtin.dnf:
         name: curl-minimal
         state: absent
       when: ansible_os_family == "RedHat"
@@ -43,6 +43,5 @@
       become: true
       changed_when: false
   roles:
-  - role: tulibraries.ansible_role_passenger_apache
-  - role: ansible-rails_app
-    
+    - role: tulibraries.ansible_role_passenger_apache
+    - role: ansible-rails_app
